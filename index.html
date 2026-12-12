@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schach-Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -403,6 +404,15 @@ document.addEventListener('click',e=>{
 });
 render();
 }
+</script>
+<script>
+// Update-Prüfung: holt die Seite ohne Cache und lädt neu, wenn es eine neuere Version gibt
+const APP_VERSION='2026-12-12b';
+(async()=>{try{
+  const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});
+  const t=await r.text();const m=t.match(/APP_VERSION='([^']+)'/);
+  if(m&&m[1]!==APP_VERSION&&!sessionStorage.getItem('upd-'+m[1])){sessionStorage.setItem('upd-'+m[1],'1');location.replace(location.pathname+'?v='+m[1]);}
+}catch(e){}})();
 </script>
 </body>
 </html>
